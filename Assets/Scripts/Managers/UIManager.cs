@@ -9,7 +9,7 @@ using UnityEngine.UI;
     File name: UIManager.cs
     Summary: Manages UI buttons and transitions
     Creation Date: 29/01/2024
-    Last Modified: 12/10/2026
+    Last Modified: 15/10/2026
 */
 
 public class Flicker
@@ -129,7 +129,7 @@ public class UIManager : MonoBehaviour
     public GameObject m_dialogueScreen;
     public GameObject m_pauseMenu;
     public GameObject m_characterSelect;
-    public RawImage m_helpScreen;
+    public HelpScreen m_helpScreen;
 
     [Header("UI Elements")]
     public Toggle m_fullscreenToggle;
@@ -147,14 +147,6 @@ public class UIManager : MonoBehaviour
     public RectTransform m_selectedBorder;
     public Text m_powerChargesText;
     GameObject m_playerIcon;
-
-    [Header("Help Screen")]
-    public Texture[] m_helpPages;
-    public float m_helpScreenMoveSpeed = 7500.0f;
-    int m_helpPageNumber = 0;
-    bool m_moveHelpScreen;
-    Vector3 m_helpOnScreenPosition = Vector3.zero;
-    Vector3 m_helpTargetPosition = Vector3.zero;
 
     [Header("Free Ball Progress Bar")]
     public RectTransform m_freeBallProgressBar;
@@ -585,60 +577,18 @@ public class UIManager : MonoBehaviour
 
     public void HelpOK()
     {
-        // set the target for the help screen's position to be the left of the screen
-        m_helpTargetPosition = m_helpOnScreenPosition + (Vector3.left * Screen.width);
-        // store that the help screen needs to move to its new position
-        m_moveHelpScreen = true;
+        // have the help screen move left off screen
+        m_helpScreen.OK();
         // store that this sub menu is no longer active for the purposes of toggling the pause menu
         --m_activeNonPauseSubMenus;
     }
 
-    public void HelpPrevious()
-    {
-        // decreatse the help page number
-        --m_helpPageNumber;
-        // if the page number is now less than 0
-        if (m_helpPageNumber < 0)
-        {
-            // set the page number to the last
-            m_helpPageNumber = m_helpPages.Length - 1;
-        }
-        // set the help screen texture to the new page
-        m_helpScreen.texture = m_helpPages[m_helpPageNumber];
-    }
-
-    public void HelpNext()
-    {
-        // increase the help page number
-        ++m_helpPageNumber;
-        // if the page number has now surpassed the page count
-        if (m_helpPageNumber > m_helpPages.Length - 1)
-        {
-            // set the page number to the first
-            m_helpPageNumber = 0;
-        }
-        // set the help screen texture to the new page
-        m_helpScreen.texture = m_helpPages[m_helpPageNumber];
-    }
-
     public void ShowHelpScreen()
     {
-        // set the help screen texture to the first
-        m_helpPageNumber = 0;
-        m_helpScreen.texture = m_helpPages[m_helpPageNumber];
-
-        // set the help screen position to the right of the screen
-        m_helpScreen.transform.position = m_helpOnScreenPosition + (Vector3.right * Screen.width);
-
-        // show the help screen
-        m_helpScreen.gameObject.SetActive(true);
+        // have the help screen show itself and initialise
+        m_helpScreen.Show();
         // add to the count of active sub menus
         ++m_activeNonPauseSubMenus;
-
-        // store that the help screen needs to move to its new position
-        m_moveHelpScreen = true;
-        // set the target for the help screen's position to be the on screen position
-        m_helpTargetPosition = m_helpOnScreenPosition;
     }
 
     public void FullscreenToggle()
@@ -690,9 +640,6 @@ public class UIManager : MonoBehaviour
         // get the save file component
         m_saveFile = GetComponent<SaveWriter>();
 
-        // store the help screen's current position as the on screen position
-        m_helpOnScreenPosition = m_helpScreen.transform.position;
-
         // get the current height of the free ball progress bar
         m_freeBallProgressBarHeight = m_freeBallProgressBar.sizeDelta.y;
         // get the raw image component of the progress bar
@@ -733,29 +680,6 @@ public class UIManager : MonoBehaviour
 
     void Update()
     {
-        // if the help screen should be moved
-        if (m_moveHelpScreen)
-        {
-            // move the help screen left at a speed determined by the help screen move speed
-            m_helpScreen.transform.position += Vector3.left * Time.unscaledDeltaTime * m_helpScreenMoveSpeed;
-            // if the help screen has reached its target position
-            if (m_helpScreen.transform.position.x <= m_helpTargetPosition.x)
-            {
-                // set the help screen to be exactly at the target position
-                m_helpScreen.transform.position = m_helpTargetPosition;
-
-                // store that the help screen no longer needs to move
-                m_moveHelpScreen = false;
-
-                // if the help screen is now off screen
-                if (m_helpScreen.transform.position.x > m_helpOnScreenPosition.x + (Screen.width * 0.5f) || m_helpScreen.transform.position.x < m_helpOnScreenPosition.x - (Screen.width * 0.5f))
-                {
-                    // set the help screen to be inactive
-                    m_helpScreen.gameObject.SetActive(false);
-                }
-            }
-        }
-
         // if the Free Ball Text Timer is active
         if (m_freeBallTextTimer > 0.0f)
         {

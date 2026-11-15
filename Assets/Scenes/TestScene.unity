@@ -3533,7 +3533,7 @@ MonoBehaviour:
   m_dialogueScreen: {fileID: 1819568582}
   m_pauseMenu: {fileID: 592181114}
   m_characterSelect: {fileID: 1779825542}
-  m_helpScreen: {fileID: 1315451021}
+  m_helpScreen: {fileID: 1315451023}
   m_fullscreenToggle: {fileID: 476794879}
   m_colorblindToggle: {fileID: 1907779088}
   m_musicVolumeSlider: {fileID: 400570609}
@@ -3544,16 +3544,6 @@ MonoBehaviour:
   m_launcher: {fileID: 1327515134}
   m_selectedBorder: {fileID: 1983578314}
   m_powerChargesText: {fileID: 631596763}
-  m_helpPages:
-  - {fileID: 2800000, guid: ab29c4e892ee45c47bb318e863ffc7c7, type: 3}
-  - {fileID: 2800000, guid: 2a0e6c8653629c3458180e70f07608c1, type: 3}
-  - {fileID: 2800000, guid: 11c1d3827787e9143a9e3d0e54227663, type: 3}
-  - {fileID: 2800000, guid: 0fab225306acc134481af58f20520b8c, type: 3}
-  - {fileID: 2800000, guid: 703485d9307837640819fce856a4931d, type: 3}
-  - {fileID: 2800000, guid: 69eacc3b1cc48f745bc635f5bbcf3dab, type: 3}
-  - {fileID: 2800000, guid: 6718d6feb17f716428ba28bf9937ad2c, type: 3}
-  - {fileID: 2800000, guid: 04215d8f915ad664f89a11637c188ca1, type: 3}
-  m_helpScreenMoveSpeed: 7500
   m_freeBallProgressBar: {fileID: 1352222923}
   m_freeBallProgressBarBackground: {fileID: 1915776724}
   m_freeBallProgressBarColors:
@@ -3589,13 +3579,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bd22f703167cde4c8a0b91744b81bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_saveFilePath: Saves/
-  m_maxSaves: 3
-  m_SaveFileCount: 0
-  m_lastCompletedLevel: 0
-  m_saveName: Test Save
-  m_fullscreenToggle: {fileID: 476794879}
-  m_colorblindToggle: {fileID: 1907779088}
   m_volumeSavePrecision: 2
 --- !u!114 &241605739
 MonoBehaviour:
@@ -3644,7 +3627,7 @@ MonoBehaviour:
   m_musicManager: {fileID: 1676064810}
   m_pegManager: {fileID: 2117815010}
   m_playerControls: {fileID: 289750359}
-  m_saveFile: {fileID: 241605738}
+  m_saveWriter: {fileID: 0}
   m_UIManager: {fileID: 241605737}
   m_ballTrajectory: {fileID: 1982936866}
   m_cameraZoom: {fileID: 519420030}
@@ -21681,6 +21664,7 @@ GameObject:
   - component: {fileID: 1315451020}
   - component: {fileID: 1315451022}
   - component: {fileID: 1315451021}
+  - component: {fileID: 1315451023}
   m_Layer: 5
   m_Name: Help
   m_TagString: Untagged
@@ -21745,6 +21729,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1315451019}
   m_CullTransparentMesh: 1
+--- !u!114 &1315451023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315451019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 749e053490f73894da4c3b8e7cdce94c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_pages:
+  - {fileID: 2800000, guid: ab29c4e892ee45c47bb318e863ffc7c7, type: 3}
+  - {fileID: 2800000, guid: 2a0e6c8653629c3458180e70f07608c1, type: 3}
+  - {fileID: 2800000, guid: 11c1d3827787e9143a9e3d0e54227663, type: 3}
+  - {fileID: 2800000, guid: 0fab225306acc134481af58f20520b8c, type: 3}
+  - {fileID: 2800000, guid: 703485d9307837640819fce856a4931d, type: 3}
+  - {fileID: 2800000, guid: 69eacc3b1cc48f745bc635f5bbcf3dab, type: 3}
+  - {fileID: 2800000, guid: 6718d6feb17f716428ba28bf9937ad2c, type: 3}
+  - {fileID: 2800000, guid: 04215d8f915ad664f89a11637c188ca1, type: 3}
+  m_moveSpeed: 7500
 --- !u!1 &1327515134
 GameObject:
   m_ObjectHideFlags: 0
@@ -25046,9 +25052,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 241605737}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: HelpPrevious
+      - m_Target: {fileID: 1315451023}
+        m_TargetAssemblyTypeName: HelpScreen, Assembly-CSharp
+        m_MethodName: Previous
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -30241,9 +30247,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 241605737}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: HelpNext
+      - m_Target: {fileID: 1315451023}
+        m_TargetAssemblyTypeName: HelpScreen, Assembly-CSharp
+        m_MethodName: Next
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

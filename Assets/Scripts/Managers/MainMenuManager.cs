@@ -9,7 +9,7 @@ using UnityEngine.UI;
 	File name: MainMenuManager.cs
 	Summary: Manages the UI of the main menu screen
 	Creation Date: 03/11/2024
-	Last Modified: 09/11/2026
+	Last Modified: 15/11/2026
 */
 public class MainMenuManager : MonoBehaviour
 {
@@ -24,6 +24,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject m_titleScreen;
     public GameObject m_mainMenu;
     public GameObject m_levelSelect;
+    public HelpScreen m_helpScreen;
 
     [Header("Pop Up Menus")]
     public PopUpMenu m_quitMenu;
@@ -81,6 +82,21 @@ public class MainMenuManager : MonoBehaviour
     public int m_gameplaySceneID = 1;
     public string m_deleteConfirmWarningStart = "This will permanently remove '";
     public string m_deleteConfirmWarningEnd = "' from the player roster!";
+
+    /// TEMP
+    public void HelpOK()
+    {
+        // have the help screen move left off screen
+        m_helpScreen.OK();
+    }
+
+    public void ShowHelpScreen()
+    {
+        // have the help screen show itself and initialise
+        m_helpScreen.Show();
+    }
+    ///
+
     public void UpdateSaveFileButtonText(int a_saveFileID, string a_saveFileName)
     {
         // ensure the corresponding save file button is active
