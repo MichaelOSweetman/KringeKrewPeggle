@@ -7,7 +7,7 @@ using UnityEngine;
 	File name: SaveReader.cs
 	Summary: reads the save file in the main menu
 	Creation Date: 22/07/2024
-	Last Modified: 08/11/2026
+	Last Modified: 22/11/2026
 */
 public class SaveReader : MonoBehaviour
 {
@@ -225,8 +225,8 @@ public class SaveReader : MonoBehaviour
 
         // create a integer to store the ID of the save file that was most recently written to
         int mostRecentWrittenSaveID = -1;
-        // create a system date time variable to store the most recent time that a save file was written to
-        System.DateTime mostRecentWriteTime = System.DateTime.MinValue;
+        // create a system date time variable to store the most recent time that a save file was written to. Set its initial value to a time prior to the creation of this application
+        System.DateTime mostRecentWriteTime = new System.DateTime(2000, 1, 1);
 
         // loop for each save file
         for (int i = 0; i < m_maxSaves; ++i)

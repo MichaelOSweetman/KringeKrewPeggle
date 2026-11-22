@@ -9,7 +9,7 @@ using UnityEngine.UI;
 	File name: MainMenuManager.cs
 	Summary: Manages the UI of the main menu screen
 	Creation Date: 03/11/2024
-	Last Modified: 15/11/2026
+	Last Modified: 22/11/2026
 */
 public class MainMenuManager : MonoBehaviour
 {
@@ -308,14 +308,19 @@ public class MainMenuManager : MonoBehaviour
 
     public void ClosePopUpMenu()
     {
-        // hide the stack's top pop up menu and remove it from the stack
-        m_popUpStack.Pop().m_canvasGroup.gameObject.SetActive(false);
         // if the stack is not empty
         if (m_popUpStack.Count > 0)
         {
-            // make the pop up menu that is now at the top of the stack interactable and moveable
-            m_popUpStack.Peek().m_canvasGroup.interactable = true;
-            m_popUpStack.Peek().m_cursorMoveable.enabled = true;
+            // hide the stack's top pop up menu and remove it from the stack
+            m_popUpStack.Pop().m_canvasGroup.gameObject.SetActive(false);
+
+            // if the stack is still not empty
+            if (m_popUpStack.Count > 0)
+            {
+                // make the pop up menu that is now at the top of the stack interactable and moveable
+                m_popUpStack.Peek().m_canvasGroup.interactable = true;
+                m_popUpStack.Peek().m_cursorMoveable.enabled = true;
+            }
         }
     }
 
@@ -564,7 +569,7 @@ public class MainMenuManager : MonoBehaviour
             }
 
             // update the speech bubble text
-            m_speechBubbleText.text = m_greetingTextStart + GlobalSettings.m_saveName + m_greetingTextEnd;
+            SpeechBubbleDefault();
         }
 
     }

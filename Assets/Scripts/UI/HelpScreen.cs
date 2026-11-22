@@ -7,7 +7,7 @@ using UnityEngine.UI;
     File name: HelpScreen.cs
     Summary: Manages the help screen in the main menu and the game scene
     Creation Date: 15/11/2026
-    Last Modified: 15/11/2026
+    Last Modified: 22/11/2026
 */
 public class HelpScreen : MonoBehaviour
 {
@@ -19,10 +19,29 @@ public class HelpScreen : MonoBehaviour
     Vector3 m_onScreenPosition = Vector3.zero;
     Vector3 m_targetPosition = Vector3.zero;
 
+    Vector3 GetHorizontalOffScreenPosition(bool a_rightOfScreen)
+    {
+        //return (Camera.main.ScreenToWorldPoint(Vector3.right * ((a_rightOfScreen) ? Screen.width : 0) + Vector3.up * 0.5f * Screen.height) + (((a_rightOfScreen) ? Vector3.right : Vector3.left) * m_image.rectTransform.rect.width * 0.5f) + (Vector3.up * m_onScreenPosition.y));
+
+        // start with the position at the bottom left or bottom right corner of the screen
+        Vector3 screenPosition = Vector3.right * ((a_rightOfScreen) ? Screen.width : 0);
+        // move the position to the middle of the screen along the vertical axis
+        screenPosition += Vector3.up * 0.5f * Screen.height;
+
+        // convert the screen coordinates to world coordinates
+        Vector3 worldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
+        // move the image further off screen along the x axis by half of the image's width
+        worldPosition += ((a_rightOfScreen) ? Vector3.right : Vector3.left) * m_image.rectTransform.rect.width * 0.5f;
+        // move the image along the y axis to match the y position of the stored onScreenPosition
+        worldPosition += Vector3.up * m_onScreenPosition.y;
+
+        return worldPosition;
+    }
+
     public void OK()
     {
         // set the target position to be the left of the screen
-        m_targetPosition = m_onScreenPosition + (Vector3.left * Screen.width);
+        m_targetPosition = GetHorizontalOffScreenPosition(false);
         // store that the help screen needs to move to its new position
         m_move = true;
     }
@@ -65,10 +84,10 @@ public class HelpScreen : MonoBehaviour
         m_image.texture = m_pages[m_pageNumber];
 
         // set the position to the right of the screen
-        transform.position = m_onScreenPosition + (Vector3.right * Screen.width);
+        transform.position = GetHorizontalOffScreenPosition(true);
 
         // store that the help screen needs to move to its new position
-        m_move = true;
+        //TEMP m_move = true;
         // set the target position to be the on screen position
         m_targetPosition = m_onScreenPosition;
     }
@@ -109,7 +128,7 @@ public class HelpScreen : MonoBehaviour
                 if (transform.position.x > m_onScreenPosition.x + (Screen.width * 0.5f) || transform.position.x < m_onScreenPosition.x - (Screen.width * 0.5f))
                 {
                     // set the help screen to be inactive
-                    gameObject.SetActive(false);
+                    //TEMP gameObject.SetActive(false);
                 }
             }
         }
