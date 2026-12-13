@@ -9,7 +9,7 @@ using UnityEngine.UI;
     File name: UIManager.cs
     Summary: Manages UI buttons and transitions
     Creation Date: 29/01/2024
-    Last Modified: 15/10/2026
+    Last Modified: 14/12/2026
 */
 
 public class Flicker
@@ -129,7 +129,7 @@ public class UIManager : MonoBehaviour
     public GameObject m_dialogueScreen;
     public GameObject m_pauseMenu;
     public GameObject m_characterSelect;
-    public HelpScreen m_helpScreen;
+    public HelpMenu m_helpScreen;
 
     [Header("UI Elements")]
     public Toggle m_fullscreenToggle;
@@ -577,7 +577,7 @@ public class UIManager : MonoBehaviour
 
     public void HelpOK()
     {
-        // have the help screen move left off screen
+        // have the help menu move left off screen
         m_helpScreen.OK();
         // store that this sub menu is no longer active for the purposes of toggling the pause menu
         --m_activeNonPauseSubMenus;
@@ -585,7 +585,7 @@ public class UIManager : MonoBehaviour
 
     public void ShowHelpScreen()
     {
-        // have the help screen show itself and initialise
+        // have the help menu show itself and initialise
         m_helpScreen.Show();
         // add to the count of active sub menus
         ++m_activeNonPauseSubMenus;

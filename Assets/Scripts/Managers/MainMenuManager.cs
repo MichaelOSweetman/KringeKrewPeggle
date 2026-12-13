@@ -9,7 +9,7 @@ using UnityEngine.UI;
 	File name: MainMenuManager.cs
 	Summary: Manages the UI of the main menu screen
 	Creation Date: 03/11/2024
-	Last Modified: 22/11/2026
+	Last Modified: 14/12/2026
 */
 public class MainMenuManager : MonoBehaviour
 {
@@ -24,7 +24,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject m_titleScreen;
     public GameObject m_mainMenu;
     public GameObject m_levelSelect;
-    public HelpScreen m_helpScreen;
+    public HelpMenu m_helpScreen;
 
     [Header("Pop Up Menus")]
     public PopUpMenu m_quitMenu;
@@ -86,13 +86,13 @@ public class MainMenuManager : MonoBehaviour
     /// TEMP
     public void HelpOK()
     {
-        // have the help screen move left off screen
+        // have the help menu move left off screen
         m_helpScreen.OK();
     }
 
     public void ShowHelpScreen()
     {
-        // have the help screen show itself and initialise
+        // have the help menu show itself and initialise
         m_helpScreen.Show();
     }
     ///

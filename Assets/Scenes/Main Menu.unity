@@ -1598,7 +1598,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 69eacc3b1cc48f745bc635f5bbcf3dab, type: 3}
   - {fileID: 2800000, guid: 6718d6feb17f716428ba28bf9937ad2c, type: 3}
   - {fileID: 2800000, guid: 04215d8f915ad664f89a11637c188ca1, type: 3}
-  m_moveSpeed: 125
+  m_moveSpeed: 500
 --- !u!114 &227156721
 MonoBehaviour:
   m_ObjectHideFlags: 0
