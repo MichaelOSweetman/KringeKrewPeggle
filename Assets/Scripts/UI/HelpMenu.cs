@@ -7,7 +7,7 @@ using UnityEngine.UI;
     File name: HelpMenu.cs
     Summary: Manages the help menu in the main menu and the game scene
     Creation Date: 15/11/2026
-    Last Modified: 14/12/2026
+    Last Modified: 20/12/2026
 */
 public class HelpMenu : MonoBehaviour
 {
@@ -21,6 +21,8 @@ public class HelpMenu : MonoBehaviour
     Vector3 m_targetPosition = Vector3.zero;
     Vector2 m_rightAnchor;
 
+    //TEMP
+    public RectTransform TEST;
     public void OK()
     {
         // have the position of the help menu be relative to the left of the screen
@@ -28,7 +30,13 @@ public class HelpMenu : MonoBehaviour
         m_rectTransform.anchorMax = Vector2.up * m_rightAnchor;
 
         // set the target position to be half its width further left of the edge of the screen so it is just off screen
-        m_targetPosition = Vector3.left * m_rectTransform.rect.width * 0.5f;
+        //m_targetPosition = Vector3.left * m_rectTransform.rect.width * 0.5f;
+
+        // TEMP - find this position correctly
+        TEST.anchorMin = Vector2.up * m_rightAnchor;
+        TEST.anchorMax = Vector2.up * m_rightAnchor;
+        TEST.anchoredPosition = Vector3.left * m_rectTransform.rect.width * 0.5f;
+        m_targetPosition = TEST.position;
 
         // store that the help menu needs to move to its new position
         m_move = true;
@@ -95,7 +103,7 @@ public class HelpMenu : MonoBehaviour
         m_rectTransform.anchorMin = m_rightAnchor;
         m_rectTransform.anchorMax = m_rightAnchor;
 
-        // store the current position as the on screen position
+        // store the current anchored position as the on screen position
         m_onScreenPosition = m_rectTransform.anchoredPosition;
     }
 
@@ -112,12 +120,13 @@ public class HelpMenu : MonoBehaviour
         if (m_move)
         {
             // move the help menu left at a speed determined by the move speed
-            m_rectTransform.anchoredPosition += Vector2.left * Time.unscaledDeltaTime * m_moveSpeed;
+            m_rectTransform.position += Vector3.left * Time.unscaledDeltaTime * m_moveSpeed;
             // if the target position has been reached
-            if (m_rectTransform.anchoredPosition.x <= m_targetPosition.x)
+            if (m_rectTransform.position.x <= m_targetPosition.x)
             {
                 // set the help menu to be exactly at the target position
-                m_rectTransform.anchoredPosition = m_targetPosition;
+                //m_rectTransform.position = m_targetPosition;
+                // TEMP
 
                 // store that the help menu no longer needs to move
                 m_move = false;
@@ -131,6 +140,8 @@ public class HelpMenu : MonoBehaviour
                     print("A");
                 }
             }
+            // TEMP
+            //print("A: " + m_rectTransform.anchoredPosition + " | P: " + m_rectTransform.position + " | T:" + m_targetPosition);
         }
     }
 }
